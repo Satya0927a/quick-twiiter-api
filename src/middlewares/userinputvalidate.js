@@ -26,5 +26,6 @@ const userinputvalidate = (req, res, next) => {
       message: "password should be atleast 8 char long"
     })
   }
+  next()
 }
 module.exports = userinputvalidate

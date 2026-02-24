@@ -5,7 +5,7 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
@@ -13,3 +13,18 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id           Int    @id @default(autoincrement())
+  name         String
+  username     String @unique
+  email        String @unique
+  passwordhash String
+  role         Role   @default(USER)
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}

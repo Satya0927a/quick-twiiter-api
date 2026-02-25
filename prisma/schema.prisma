@@ -21,7 +21,19 @@ model User {
   passwordhash String
   role         Role   @default(USER)
 
+  tweets Tweet[] //defined in orm level not exists in database
+
   @@map("users")
+}
+
+model Tweet {
+  id        Int      @id @default(autoincrement())
+  author    User     @relation(fields: [authorid], references: [id]) //relation field
+  authorid  Int
+  content   String
+  createdAt DateTime @default(now())
+
+  @@map("tweets")
 }
 
 enum Role {

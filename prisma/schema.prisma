@@ -5,8 +5,8 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
+  provider        = "prisma-client-js"
+  output          = "../src/generated/prisma"
   previewFeatures = ["relationJoins"]
 }
 
@@ -33,8 +33,18 @@ model Tweet {
   authorid  Int
   content   String
   createdAt DateTime @default(now())
+  likes     Like[]
 
   @@map("tweets")
+}
+
+model Like {
+  tweet   Tweet @relation(fields: [tweetid], references: [id])
+  userid  Int
+  tweetid Int
+
+  @@id([userid,tweetid])
+  @@map("likes")
 }
 
 enum Role {
